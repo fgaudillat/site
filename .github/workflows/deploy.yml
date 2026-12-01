@@ -21,6 +21,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  # MODE: "bientot"  → page d'attente sur fabricegaudillat.ca,
+  #                     vrai site visible seulement sur /apercu-4df249/
+  # MODE: "en-ligne" → le vrai site sur fabricegaudillat.ca
+  MODE: bientot
+  APERCU: apercu-4df249
   AGENDA_ICS: https://calendar.google.com/calendar/ical/2c7597b46c7bde34f4ca2cb0eecd3e0b1885190879b788ccbee4aaaa14f5c9a6%40group.calendar.google.com/public/basic.ics
 
 jobs:
@@ -37,8 +42,20 @@ jobs:
 
       - name: Préparer les fichiers du site
         run: |
-          mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'scripts' --exclude '_site' ./ _site/
+          mkdir -p _vrai-site
+          tar -c --exclude './.git' --exclude './.github' --exclude './scripts' --exclude './bientot' \
+                 --exclude './_site' --exclude './_vrai-site' --exclude './CNAME' --exclude './README.md' . | tar -x -C _vrai-site
+          if [ "$MODE" = "bientot" ]; then
+            # page d'attente à la racine, vrai site caché et non indexé
+            mkdir -p _site
+            cp bientot/index.html _site/index.html
+            cp -r _vrai-site "_site/$APERCU"
+            find "_site/$APERCU" -name '*.html' -exec \
+              sed -i 's#<meta charset="utf-8">#<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">#' {} +
+          else
+            mv _vrai-site _site
+          fi
+          echo "Mode : $MODE" && find _site -name '*.html'
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
