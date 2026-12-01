@@ -45,6 +45,8 @@ jobs:
           mkdir -p _vrai-site
           tar -c --exclude './.git' --exclude './.github' --exclude './scripts' --exclude './bientot' \
                  --exclude './_site' --exclude './_vrai-site' --exclude './CNAME' --exclude './README.md' . | tar -x -C _vrai-site
+          # force les navigateurs à recharger le style et les scripts à chaque mise en ligne
+          find _vrai-site -name '*.html' -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" {} +
           if [ "$MODE" = "bientot" ]; then
             # page d'attente à la racine, vrai site caché et non indexé
             mkdir -p _site
