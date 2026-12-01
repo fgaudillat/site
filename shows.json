@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-12",
+    "salle": "[EXEMPLE] Comedy Nest",
+    "ville": "Montréal",
+    "langue": "EN",
+    "billets": ""
+  },
+  {
+    "date": "2026-12-19",
+    "salle": "[EXEMPLE] Le Bordel Comédie Club",
+    "ville": "Montréal",
+    "langue": "FR",
+    "billets": ""
+  },
+  {
+    "date": "2027-01-09",
+    "salle": "[EXEMPLE] L'Abreuvoir",
+    "ville": "Montréal",
+    "langue": "FR",
+    "billets": ""
+  }
+]

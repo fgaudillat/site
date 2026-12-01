@@ -1,0 +1,150 @@
+/* fabricegaudillat.ca — feuille de style unique */
+:root {
+  --noir: #121110;
+  --noir-2: #1a1817;
+  --noir-3: #1e1c1a;
+  --trait: #2a2826;
+  --bordure: #4a4642;
+  --creme: #f4efe6;
+  --texte-2: #cfc8bc;
+  --gris: #a39c91;
+  --gris-2: #8c857b;
+  --jaune: #f2c14e;
+  --jaune-clair: #ffd97a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--creme);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--jaune); }
+a:hover { color: var(--jaune-clair); }
+
+.display {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+section { padding: 96px 5%; }
+h2.display { font-size: clamp(40px, 6vw, 56px); }
+
+/* En-tête */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px 16px; padding: 16px 5%;
+  background: rgba(18, 17, 16, 0.94);
+  border-bottom: 1px solid var(--trait);
+}
+.logo { font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--creme); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; font-weight: 500; }
+.nav a { color: var(--creme); text-decoration: none; }
+.nav a:hover { color: var(--jaune); }
+.nav .langue {
+  border: 1px solid var(--bordure); border-radius: 999px;
+  padding: 10px 14px; font-size: 13px; font-weight: 700;
+}
+
+/* Accueil */
+.hero { display: flex; flex-wrap: wrap; min-height: 640px; padding: 0; }
+.hero-texte {
+  flex: 1 1 480px; display: flex; flex-direction: column; justify-content: center;
+  gap: 28px; padding: 80px 5%;
+}
+.surtitre { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--jaune); }
+.hero h1 { font-size: clamp(64px, 9vw, 132px); line-height: 0.92; }
+.accroche { margin: 0; font-size: 22px; line-height: 1.45; max-width: 520px; color: var(--texte-2); }
+.boutons { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn {
+  display: inline-block; font-weight: 700; font-size: 16px; text-decoration: none;
+  padding: 14px 26px; border-radius: 4px; border: 2px solid var(--jaune);
+}
+.btn-plein { background: var(--jaune); color: var(--noir); }
+.btn-plein:hover { background: var(--jaune-clair); border-color: var(--jaune-clair); color: var(--noir); }
+.btn-contour { border-color: var(--creme); color: var(--creme); }
+.btn-contour:hover { border-color: var(--jaune); color: var(--jaune); }
+.hero-visuel {
+  flex: 1 1 480px; min-height: 480px; position: relative;
+  background: var(--noir-3); display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-visuel::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 360px; height: 100%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at top, rgba(242, 193, 78, 0.18), rgba(242, 193, 78, 0) 70%);
+}
+.hero-visuel img, .hero-visuel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Emplacements à remplacer */
+.a-remplir {
+  color: var(--gris-2); font-size: 15px; text-align: center; padding: 16px; position: relative;
+}
+
+/* Shows */
+.titre-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 32px; }
+.note { margin: 0; font-size: 14px; color: var(--gris-2); }
+.show {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;
+  padding: 22px 0; border-bottom: 1px solid var(--trait);
+}
+.show-date { width: 120px; font-family: Anton, Impact, sans-serif; font-size: 26px; color: var(--jaune); text-transform: uppercase; }
+.show-lieu { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
+.show-salle { font-size: 20px; font-weight: 700; }
+.show-ville { font-size: 15px; color: var(--gris); }
+.pastille { font-size: 12px; font-weight: 700; letter-spacing: 1px; border: 1px solid var(--bordure); border-radius: 999px; padding: 6px 12px; }
+.show-billets { font-weight: 700; font-size: 15px; padding: 12px 20px; border: 1px solid var(--jaune); border-radius: 4px; text-decoration: none; }
+.aucun-show { color: var(--gris); font-size: 18px; }
+
+/* Vidéos */
+.videos { background: var(--noir-2); }
+.grille-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin: 32px 0; }
+.video { display: flex; flex-direction: column; gap: 12px; }
+.video-cadre {
+  aspect-ratio: 9 / 16; max-height: 480px; width: 100%;
+  background: var(--trait); border-radius: 6px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.video-cadre iframe { width: 100%; height: 100%; border: 0; }
+.video-titre { font-size: 16px; font-weight: 700; }
+
+/* Bio */
+.bio-grille { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.portrait {
+  flex: 1 1 320px; max-width: 420px; aspect-ratio: 4 / 5;
+  background: var(--noir-3); border-radius: 6px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.bio-texte { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; }
+.bio-texte p { margin: 0; font-size: 20px; line-height: 1.6; color: #e4ded3; }
+.bio-texte p.secondaire { font-size: 17px; color: var(--gris); }
+
+/* Kit média */
+.kit { background: var(--jaune); color: var(--noir); }
+.kit p.intro { margin: 12px 0 32px; font-size: 18px; max-width: 640px; }
+.grille-kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.carte-kit {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px;
+  background: var(--noir); color: var(--creme); text-decoration: none; border-radius: 6px;
+}
+.carte-kit:hover { color: var(--creme); outline: 2px solid var(--noir); outline-offset: 3px; }
+.carte-kit strong { font-size: 18px; }
+.carte-kit span { font-size: 14px; color: var(--gris); }
+
+/* Contact */
+.contact { padding: 96px 5% 48px; }
+.contact h2 { font-size: clamp(40px, 6vw, 80px); line-height: 1; margin-bottom: 40px; }
+.contact-colonnes { display: flex; flex-wrap: wrap; gap: 48px; }
+.etiquette { display: block; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-2); margin-bottom: 6px; }
+.contact-lien { font-size: 22px; font-weight: 700; text-decoration: none; }
+.reseaux { display: flex; gap: 20px; font-size: 18px; font-weight: 700; }
+.reseaux a { text-decoration: none; }
+.pied { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--trait); font-size: 13px; color: var(--gris-2); }
