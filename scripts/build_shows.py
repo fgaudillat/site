@@ -13,6 +13,7 @@ Seuls les événements à venir sont gardés. Aucune dépendance externe.
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
@@ -24,8 +25,15 @@ PROVINCES = {"QC", "ON", "NB", "NS", "PE", "NL", "MB", "SK", "AB", "BC", "YT", "
 def lire_source(src):
     if src.startswith("http"):
         req = urllib.request.Request(src, headers={"User-Agent": "fabricegaudillat.ca"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.read().decode("utf-8")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                sys.exit("ERREUR : Google répond 404. L'agenda BOOKING COMEDY PUBLIC n'est sans doute pas "
+                         "rendu public : Google Agenda › Paramètres de l'agenda › Autorisations d'accès › "
+                         "cocher « Rendre disponible publiquement » (afficher tous les détails).")
+            raise
     with open(src, encoding="utf-8") as f:
         return f.read()
 
