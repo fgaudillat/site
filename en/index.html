@@ -53,6 +53,11 @@
     <div class="wrap">
       <div class="titre-ligne">
         <h2 class="display">Upcoming shows</h2>
+        <div class="filtre-langue" role="group" aria-label="Filter shows by language" hidden>
+          <button type="button" data-langue="" aria-pressed="true">All</button>
+          <button type="button" data-langue="FR" aria-pressed="false" title="In French">FR</button>
+          <button type="button" data-langue="EN" aria-pressed="false" title="In English">EN</button>
+        </div>
       </div>
       <div id="liste-shows" aria-live="polite"></div>
     </div>

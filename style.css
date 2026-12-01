@@ -176,3 +176,18 @@ h2.display { font-size: clamp(40px, 6vw, 56px); }
 .reseaux { display: flex; gap: 20px; font-size: 18px; font-weight: 700; }
 .reseaux a { text-decoration: none; }
 .pied { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--trait); font-size: 13px; color: var(--gris-2); }
+
+/* Filtre FR / EN des shows */
+.filtre-langue { display: flex; gap: 8px; }
+.filtre-langue[hidden] { display: none; }
+.filtre-langue button {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  font: 700 14px Inter, system-ui, sans-serif; letter-spacing: 0.5px;
+  background: transparent; color: var(--creme); border: 1px solid var(--bordure);
+}
+.filtre-langue button:hover { border-color: var(--jaune); color: var(--jaune); }
+.filtre-langue button[aria-pressed="true"] { background: var(--jaune); border-color: var(--jaune); color: var(--noir); }
+
+/* les liens du menu ne cachent pas les titres sous l'en-tête fixe */
+main [id] { scroll-margin-top: 90px; }
+@media (max-width: 700px) { main [id] { scroll-margin-top: 160px; } }
