@@ -191,3 +191,40 @@ h2.display { font-size: clamp(40px, 6vw, 56px); }
 /* les liens du menu ne cachent pas les titres sous l'en-tête fixe */
 main [id] { scroll-margin-top: 90px; }
 @media (max-width: 700px) { main [id] { scroll-margin-top: 160px; } }
+
+/* Citations « Ce qu'on en dit / What they say » */
+.citations[hidden] { display: none; }
+.citations { background: var(--noir-2); }
+.citations h2 { margin-bottom: 40px; }
+.citations-piste { display: grid; }
+.citation {
+  grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; gap: 20px;
+  opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s;
+}
+.citation.active { opacity: 1; visibility: visible; }
+.citation blockquote {
+  margin: 0; max-width: 820px;
+  font-size: clamp(22px, 3vw, 32px); line-height: 1.35; font-weight: 500; color: var(--creme);
+}
+.citation figcaption { display: flex; flex-direction: column; gap: 2px; }
+.citation-auteur { font-weight: 700; font-size: 16px; color: var(--jaune); text-decoration: none; }
+a.citation-auteur:hover { text-decoration: underline; }
+.citation-role { font-size: 14px; color: var(--gris); }
+.citations-nav { display: flex; align-items: center; gap: 12px; margin-top: 36px; }
+.citations-nav[hidden] { display: none; }
+.citations-prec, .citations-suiv {
+  width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--creme); border: 1px solid var(--bordure);
+}
+.citations-prec:hover, .citations-suiv:hover { border-color: var(--jaune); color: var(--jaune); }
+.citations-points { display: flex; gap: 4px; }
+.citation-point {
+  width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; position: relative;
+}
+.citation-point::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: var(--bordure); transition: background 0.3s, width 0.3s;
+}
+.citation-point[aria-current="true"]::after { background: var(--jaune); width: 22px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .citation { transition: none; } }

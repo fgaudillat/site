@@ -1,0 +1,20 @@
+[
+  {
+    "texte": "[CITATION 1 — ce qu'une personne a dit de toi, mot pour mot]",
+    "auteur": "[Prénom Nom]",
+    "role": "[Booker, Comedy Nest]",
+    "lien": ""
+  },
+  {
+    "texte": "[CITATION 2]",
+    "auteur": "[Prénom Nom]",
+    "role": "[Humoriste / animateur / média]",
+    "lien": ""
+  },
+  {
+    "texte": "[CITATION 3]",
+    "auteur": "[Prénom Nom]",
+    "role": "[Spectateur, Google / Facebook]",
+    "lien": ""
+  }
+]

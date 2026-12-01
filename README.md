@@ -35,6 +35,23 @@ N'y mets jamais de cachet ni de nom de booker : tout ce qui est dans cet agenda 
 
 Pour mettre à jour le site tout de suite : onglet **Actions › Mise en ligne du site › Run workflow**.
 
+## Citations (« Ce qu'on en dit » / « What they say »)
+
+Dans `citations.json`, une entrée par citation :
+
+```json
+{
+  "texte": "La phrase exacte, dans sa langue d'origine",
+  "auteur": "Prénom Nom",
+  "role": "Booker, Comedy Nest",
+  "lien": "https://… (facultatif)"
+}
+```
+
+Elles défilent toutes seules (toutes les 7 secondes) et restent dans leur langue
+d'origine sur les deux versions du site. Si le fichier est vide (`[]`), l'encart disparaît.
+Ne mets que des citations réelles, avec l'accord de la personne.
+
 ## Remplacer les [EMPLACEMENTS]
 
 Tout ce qui est entre crochets dans `index.html` et `en/index.html` est à remplir :
