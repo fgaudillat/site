@@ -129,5 +129,11 @@
 </main>
 
 <script src="../shows.js"></script>
+<script>
+  // Retient la langue choisie avec le bouton FR/EN
+  document.querySelector('.langue').addEventListener('click', function () {
+    try { localStorage.setItem('langue', this.getAttribute('hreflang')); } catch (e) {}
+  });
+</script>
 </body>
 </html>

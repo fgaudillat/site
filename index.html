@@ -13,6 +13,19 @@
   <meta property="og:url" content="https://www.fabricegaudillat.ca/">
   <meta property="og:type" content="website">
   <!-- <meta property="og:image" content="https://www.fabricegaudillat.ca/images/partage.jpg"> -->
+  <script>
+    // Aiguillage de langue : à la première visite, un navigateur sans français
+    // dans ses langues va sur /en/. Un choix fait avec le bouton FR/EN est retenu.
+    (function () {
+      try {
+        if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+        if (localStorage.getItem('langue')) return;
+        var langues = navigator.languages || [navigator.language || ''];
+        var francais = langues.some(function (l) { return /^fr/i.test(l); });
+        if (!francais && /^en/i.test(langues[0] || '')) location.replace('en/' + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -129,5 +142,11 @@
 </main>
 
 <script src="shows.js"></script>
+<script>
+  // Retient la langue choisie avec le bouton FR/EN
+  document.querySelector('.langue').addEventListener('click', function () {
+    try { localStorage.setItem('langue', this.getAttribute('hreflang')); } catch (e) {}
+  });
+</script>
 </body>
 </html>
