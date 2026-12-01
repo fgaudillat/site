@@ -1,0 +1,48 @@
+# Met le site en ligne sur GitHub Pages, avec les shows tirés de l'agenda
+# « BOOKING COMEDY PUBLIC ».
+# Se lance : à chaque modification du dépôt, chaque nuit, et à la main
+# (onglet Actions › Mise en ligne du site › Run workflow).
+name: Mise en ligne du site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 8 * * *"   # chaque jour vers 3 h du matin à Montréal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  AGENDA_ICS: https://calendar.google.com/calendar/ical/2c7597b46c7bde34f4ca2cb0eecd3e0b1885190879b788ccbee4aaaa14f5c9a6%40group.calendar.google.com/public/basic.ics
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire l'agenda et construire shows.json
+        run: python3 scripts/build_shows.py "$AGENDA_ICS" shows.json
+
+      - name: Préparer les fichiers du site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'scripts' --exclude '_site' ./ _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

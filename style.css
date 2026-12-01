@@ -95,7 +95,9 @@ h2.display { font-size: clamp(40px, 6vw, 56px); }
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;
   padding: 22px 0; border-bottom: 1px solid var(--trait);
 }
-.show-date { width: 120px; font-family: Anton, Impact, sans-serif; font-size: 26px; color: var(--jaune); text-transform: uppercase; }
+.show-quand { width: 120px; display: flex; flex-direction: column; gap: 2px; }
+.show-date { font-family: Anton, Impact, sans-serif; font-size: 26px; color: var(--jaune); text-transform: uppercase; }
+.show-heure { font-size: 14px; font-weight: 700; color: var(--gris); }
 .show-lieu { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
 .show-salle { font-size: 20px; font-weight: 700; }
 .show-ville { font-size: 15px; color: var(--gris); }

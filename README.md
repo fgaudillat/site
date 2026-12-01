@@ -9,27 +9,31 @@ Site d'humoriste de Fabrice Gaudillat, hébergé sur GitHub Pages.
 | `index.html` | Page en français |
 | `en/index.html` | Page en anglais |
 | `style.css` | Le look (couleurs, polices, mise en page), commun aux deux pages |
-| `shows.json` | **La liste des shows** : c'est le seul fichier à toucher pour les dates |
+| `shows.json` | Généré automatiquement depuis l'agenda (ne pas modifier à la main) |
 | `shows.js` | Affiche les shows à venir (les dates passées disparaissent toutes seules) |
 | `images/` | Tes photos (scène, portrait, image de partage) |
 | `CNAME` | Dit à GitHub Pages d'utiliser www.fabricegaudillat.ca |
 
 ## Ajouter un show
 
-Dans `shows.json`, ajoute un bloc (attention aux virgules entre les blocs) :
+Les shows viennent de l'agenda Google **BOOKING COMEDY PUBLIC**.
+Chaque nuit (et à chaque modification du dépôt), GitHub lit cet agenda,
+construit `shows.json` et remet le site en ligne.
 
-```json
-{
-  "date": "2027-02-14",
-  "salle": "Comedy Nest",
-  "ville": "Montréal",
-  "langue": "EN",
-  "billets": "https://lien-vers-la-billetterie"
-}
-```
+Dans l'agenda PUBLIC, pour chaque show payé confirmé :
 
-`billets` peut rester vide (`""`) : le bouton n'apparaît pas.
-Les trois shows `[EXEMPLE]` sont à remplacer par les vrais avant la mise en ligne.
+- **Titre** : le nom du show (ce qui s'affiche en gros)
+- **Lieu** : `Salle, adresse, Ville, QC H0H 0H0` (la ville est lue juste avant « QC »)
+- **Description** :
+  ```
+  Langue : FR
+  Billets : https://lien-vers-la-billetterie
+  ```
+  (la ligne Billets est facultative)
+
+N'y mets jamais de cachet ni de nom de booker : tout ce qui est dans cet agenda est public.
+
+Pour mettre à jour le site tout de suite : onglet **Actions › Mise en ligne du site › Run workflow**.
 
 ## Remplacer les [EMPLACEMENTS]
 
