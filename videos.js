@@ -1,15 +1,20 @@
-// Section « Extraits » : vidéos YouTube de videos.json, avec filtre FR / EN.
-// On n'affiche d'abord que la miniature : le lecteur YouTube (et ses témoins)
-// ne se charge que quand le visiteur clique sur Lecture.
+// Section « Extraits » : carrousel de vidéos YouTube (videos.json), avec filtre FR / EN.
+// Sur ordinateur : la vidéo se lance en muet au survol et s'arrête quand la souris sort ;
+// un clic remet le son. Sur cellulaire : un toucher lance la vidéo avec le son.
+// Tant que personne n'interagit, seule la miniature est chargée (pas de lecteur YouTube).
 (function () {
-  const grille = document.querySelector('.grille-videos');
-  if (!grille) return;
+  const piste = document.querySelector('.carrousel-piste');
+  if (!piste) return;
   const en = document.documentElement.lang === 'en';
   const racine = en ? '../' : './';
   const filtre = document.querySelector('.filtre-videos');
-  const t = en ? { lire: 'Play: ' } : { lire: 'Lire : ' };
-  // par défaut, on montre les extraits dans la langue de la page
-  let langueChoisie = en ? 'EN' : 'FR';
+  const prec = document.querySelector('.carrousel-prec');
+  const suiv = document.querySelector('.carrousel-suiv');
+  const t = en
+    ? { lire: 'Play: ', son: 'Turn sound on', prec: 'Previous clips', suiv: 'Next clips' }
+    : { lire: 'Lire : ', son: 'Activer le son', prec: 'Extraits précédents', suiv: 'Extraits suivants' };
+  const survol = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let langueChoisie = en ? 'EN' : 'FR'; // par défaut, la langue de la page
 
   function el(tag, classe, texte) {
     const n = document.createElement(tag);
@@ -18,42 +23,125 @@
     return n;
   }
 
+  // Envoie une commande au lecteur YouTube (pauseVideo, playVideo, unMute…)
+  function commande(iframe, func) {
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
+    }
+  }
+
   function carte(v) {
     const bloc = el('div', 'video');
     const cadre = el('div', 'video-cadre');
-    const bouton = el('button', 'video-lecture');
-    bouton.type = 'button';
-    bouton.setAttribute('aria-label', t.lire + v.titre);
+    const vignette = el('button', 'video-lecture');
+    vignette.type = 'button';
+    vignette.setAttribute('aria-label', t.lire + v.titre);
     const img = el('img');
     img.src = 'https://i.ytimg.com/vi/' + v.youtube + '/hqdefault.jpg';
     img.alt = '';
     img.loading = 'lazy';
-    bouton.append(img);
-    bouton.insertAdjacentHTML('beforeend',
+    vignette.append(img);
+    vignette.insertAdjacentHTML('beforeend',
       '<span class="video-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>');
-    bouton.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1&playsinline=1&rel=0';
-      f.title = v.titre;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      cadre.replaceChildren(f);
-    });
-    cadre.append(bouton);
-    const legende = el('div', 'video-legende');
-    legende.append(el('span', 'video-titre', v.titre), el('span', 'pastille', v.langue));
-    bloc.append(cadre, legende);
-    return bloc;
+    cadre.append(vignette, el('span', 'pastille video-langue', v.langue));
+
+    let iframe = null;
+    let pret = false;       // le lecteur a fini de charger
+    let enAttente = null;   // commande à envoyer dès qu'il est prêt
+    let sonActive = false;
+
+    function creerLecteur(muet) {
+      iframe = document.createElement('iframe');
+      const p = new URLSearchParams({
+        autoplay: '1', mute: muet ? '1' : '0', playsinline: '1', rel: '0',
+        loop: '1', playlist: v.youtube, enablejsapi: '1', origin: location.origin,
+        controls: muet ? '0' : '1', modestbranding: '1'
+      });
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?' + p;
+      iframe.title = v.titre;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.addEventListener('load', () => {
+        pret = true;
+        if (enAttente) { commande(iframe, enAttente); enAttente = null; }
+      });
+      cadre.insertBefore(iframe, vignette);
+    }
+    function envoyer(func) {
+      if (pret) commande(iframe, func); else enAttente = func;
+    }
+
+    if (survol) {
+      // Ordinateur : lecture muette au survol, pause à la sortie
+      bloc.addEventListener('mouseenter', () => {
+        if (!iframe) creerLecteur(true); else envoyer('playVideo');
+        cadre.classList.add('en-lecture');
+      });
+      bloc.addEventListener('mouseleave', () => {
+        if (iframe && !sonActive) {
+          envoyer('pauseVideo');
+          cadre.classList.remove('en-lecture');
+        }
+      });
+      // Clic : on remet le son et on laisse les commandes YouTube
+      vignette.addEventListener('click', () => {
+        if (!iframe) creerLecteur(true);
+        sonActive = true;
+        envoyer('unMute');
+        envoyer('playVideo');
+        vignette.hidden = true;
+      });
+      vignette.setAttribute('title', t.son);
+    } else {
+      // Cellulaire / tablette : un toucher lance la vidéo avec le son
+      vignette.addEventListener('click', () => {
+        sonActive = true;
+        creerLecteur(false);
+        vignette.hidden = true;
+      });
+    }
+
+    // Remet la carte à zéro (miniature seule), par ex. quand on change de filtre
+    function reinitialiser() {
+      if (iframe) iframe.remove();
+      iframe = null; pret = false; enAttente = null; sonActive = false;
+      vignette.hidden = false;
+      cadre.classList.remove('en-lecture');
+    }
+
+    bloc.append(cadre);
+    return { v, bloc, reinitialiser };
   }
+
+  function majFleches() {
+    const max = piste.scrollWidth - piste.clientWidth;
+    prec.disabled = piste.scrollLeft <= 2;
+    suiv.disabled = piste.scrollLeft >= max - 2;
+    const deborde = max > 2;
+    prec.hidden = suiv.hidden = !deborde;
+  }
+  function pas() {
+    const premier = piste.querySelector('.video');
+    return premier ? premier.getBoundingClientRect().width + 20 : 300;
+  }
+  prec.setAttribute('aria-label', t.prec);
+  suiv.setAttribute('aria-label', t.suiv);
+  prec.addEventListener('click', () => piste.scrollBy({ left: -pas(), behavior: 'smooth' }));
+  suiv.addEventListener('click', () => piste.scrollBy({ left: pas(), behavior: 'smooth' }));
+  piste.addEventListener('scroll', majFleches, { passive: true });
+  window.addEventListener('resize', majFleches);
 
   fetch(racine + 'videos.json', { cache: 'no-cache' })
     .then((r) => r.json())
     .then((videos) => {
-      const cartes = videos.map((v) => ({ v, n: carte(v) }));
+      const cartes = videos.map(carte);
       function afficher() {
-        grille.replaceChildren(...cartes
+        cartes.forEach((c) => c.reinitialiser());
+        piste.replaceChildren(...cartes
           .filter((c) => !langueChoisie || c.v.langue === langueChoisie)
-          .map((c) => c.n));
+          .map((c) => c.bloc));
+        piste.scrollLeft = 0;
+        majFleches();
       }
       const langues = new Set(videos.map((v) => v.langue));
       if (filtre && langues.size > 1) {
