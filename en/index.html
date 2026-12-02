@@ -53,7 +53,7 @@
     <div class="wrap">
       <div class="titre-ligne">
         <h2 class="display">Upcoming shows</h2>
-        <div class="filtre-langue" role="group" aria-label="Filter shows by language" hidden>
+        <div class="filtre-langue filtre-shows" role="group" aria-label="Filter shows by language" hidden>
           <button type="button" data-langue="" aria-pressed="true">All</button>
           <button type="button" data-langue="FR" aria-pressed="false" title="In French">FR</button>
           <button type="button" data-langue="EN" aria-pressed="false" title="In English">EN</button>
@@ -65,22 +65,15 @@
 
   <section id="videos" class="videos">
     <div class="wrap">
-      <h2 class="display">Clips</h2>
-      <div class="grille-videos">
-        <!-- Paste each embed code (YouTube, Instagram or TikTok) inside .video-cadre -->
-        <div class="video">
-          <div class="video-cadre"><p class="a-remplir">[CLIP 1]</p></div>
-          <span class="video-titre">[CLIP TITLE 1]</span>
-        </div>
-        <div class="video">
-          <div class="video-cadre"><p class="a-remplir">[CLIP 2]</p></div>
-          <span class="video-titre">[CLIP TITLE 2]</span>
-        </div>
-        <div class="video">
-          <div class="video-cadre"><p class="a-remplir">[CLIP 3]</p></div>
-          <span class="video-titre">[CLIP TITLE 3]</span>
+      <div class="titre-ligne">
+        <h2 class="display">Clips</h2>
+        <div class="filtre-langue filtre-videos" role="group" aria-label="Filter clips by language" hidden>
+          <button type="button" data-langue="">All</button>
+          <button type="button" data-langue="FR">FR</button>
+          <button type="button" data-langue="EN">EN</button>
         </div>
       </div>
+      <div class="grille-videos"></div>
       <p class="note">More videos on <a href="https://www.instagram.com/fabrice_gaudillat/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@fabrice.gaudillat" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.youtube.com/@fabrice_gaudillat" target="_blank" rel="noopener">YouTube</a>.</p>
     </div>
   </section>
@@ -150,6 +143,7 @@
 
 <script src="../shows.js?v=dev"></script>
 <script src="../citations.js?v=dev"></script>
+<script src="../videos.js?v=dev"></script>
 <script>
   // Retient la langue choisie avec le bouton FR/EN
   document.querySelector('.langue').addEventListener('click', function () {

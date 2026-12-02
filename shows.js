@@ -11,7 +11,7 @@
         aucunFR: 'No upcoming shows in French right now.', aucunEN: 'No upcoming shows in English right now.' }
     : { billets: 'Billets', aucun: 'Pas de date annoncée pour le moment. Suis-moi sur Instagram pour les prochaines.',
         aucunFR: 'Pas de show en français annoncé pour le moment.', aucunEN: 'Pas de show en anglais annoncé pour le moment.' };
-  const filtre = document.querySelector('.filtre-langue');
+  const filtre = document.querySelector('.filtre-shows');
   let langueChoisie = '';
 
   function heureLisible(hhmm) {
