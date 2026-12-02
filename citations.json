@@ -1,20 +1,18 @@
 [
   {
-    "texte": "[CITATION 1 — ce qu'une personne a dit de toi, mot pour mot]",
-    "auteur": "[Prénom Nom]",
-    "role": "[Booker, Comedy Nest]",
+    "texte": "Par les glandes de Merlin, je ne suis pas SA MÈRE !",
+    "texte_en": "By Merlin's glands, I am NOT HIS MOTHER!",
+    "auteur": "Hagrid",
+    "role": "Magicien",
+    "role_en": "Wizard",
     "lien": ""
   },
   {
-    "texte": "[CITATION 2]",
-    "auteur": "[Prénom Nom]",
-    "role": "[Humoriste / animateur / média]",
-    "lien": ""
-  },
-  {
-    "texte": "[CITATION 3]",
-    "auteur": "[Prénom Nom]",
-    "role": "[Spectateur, Google / Facebook]",
+    "texte": "Pas drôle",
+    "texte_en": "Not funny",
+    "auteur": "PetSauce69",
+    "role": "Commentateur YouTube",
+    "role_en": "YouTube commenter",
     "lien": ""
   }
 ]

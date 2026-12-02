@@ -41,16 +41,17 @@ Dans `citations.json`, une entrée par citation :
 
 ```json
 {
-  "texte": "La phrase exacte, dans sa langue d'origine",
+  "texte": "La phrase en français",
+  "texte_en": "The sentence in English (facultatif)",
   "auteur": "Prénom Nom",
   "role": "Booker, Comedy Nest",
+  "role_en": "Booker, Comedy Nest (facultatif)",
   "lien": "https://… (facultatif)"
 }
 ```
 
-Elles défilent toutes seules (toutes les 7 secondes) et restent dans leur langue
-d'origine sur les deux versions du site. Si le fichier est vide (`[]`), l'encart disparaît.
-Ne mets que des citations réelles, avec l'accord de la personne.
+Elles défilent toutes seules (toutes les 7 secondes). La version anglaise du site
+prend `texte_en` et `role_en` s'ils sont remplis, sinon le texte français. Si le fichier est vide (`[]`), l'encart disparaît.
 
 ## Remplacer les [EMPLACEMENTS]
 

@@ -1,5 +1,5 @@
 // Encart « Ce qu'on en dit / What they say » : fait défiler les citations de citations.json.
-// Les citations restent dans leur langue d'origine sur les deux versions du site.
+// Sur la version anglaise, on prend texte_en / role_en s'ils existent, sinon le texte d'origine.
 (function () {
   const section = document.getElementById('citations');
   if (!section) return;
@@ -31,12 +31,14 @@
         const fig = el('figure', 'citation');
         fig.setAttribute('aria-roledescription', en ? 'quote' : 'citation');
         fig.setAttribute('aria-label', (i + 1) + ' / ' + citations.length);
-        const bq = el('blockquote', '', en ? '“' + c.texte + '”' : '« ' + c.texte + ' »');
+        const texte = (en && c.texte_en) || c.texte;
+        const role = (en && c.role_en) || c.role;
+        const bq = el('blockquote', '', en ? '“' + texte + '”' : '« ' + texte + ' »');
         const cap = el('figcaption');
         const nom = c.lien ? el('a', 'citation-auteur', c.auteur) : el('span', 'citation-auteur', c.auteur);
         if (c.lien) { nom.href = c.lien; nom.target = '_blank'; nom.rel = 'noopener'; }
         cap.append(nom);
-        if (c.role) cap.append(el('span', 'citation-role', c.role));
+        if (role) cap.append(el('span', 'citation-role', role));
         fig.append(bq, cap);
         piste.append(fig);
         return fig;
