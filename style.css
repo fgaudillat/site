@@ -270,3 +270,9 @@ a.citation-auteur:hover { text-decoration: underline; }
   .video { width: 62vw; }
   .carrousel-prec, .carrousel-suiv { display: none !important; }
 }
+.video-muet {
+  position: absolute; left: 10px; bottom: 10px; z-index: 2; pointer-events: none;
+  display: none; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; background: rgba(18, 17, 16, 0.8); color: var(--creme);
+}
+.en-lecture.muet .video-muet { display: inline-flex; }

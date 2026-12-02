@@ -1,6 +1,7 @@
 // Section « Extraits » : carrousel de vidéos YouTube (videos.json), avec filtre FR / EN.
-// Sur ordinateur : la vidéo se lance en muet au survol et s'arrête quand la souris sort ;
-// un clic remet le son. Sur cellulaire : un toucher lance la vidéo avec le son.
+// Sur ordinateur : la vidéo se lance avec le son au survol et s'arrête quand la souris sort.
+// (Le navigateur bloque le son tant que le visiteur n'a rien cliqué sur la page : d'ici là,
+// elle joue en muet avec « Clique pour le son ».) Sur cellulaire : un toucher la lance.
 // Tant que personne n'interagit, seule la miniature est chargée (pas de lecteur YouTube).
 (function () {
   const piste = document.querySelector('.carrousel-piste');
@@ -11,8 +12,8 @@
   const prec = document.querySelector('.carrousel-prec');
   const suiv = document.querySelector('.carrousel-suiv');
   const t = en
-    ? { lire: 'Play: ', son: 'Turn sound on', prec: 'Previous clips', suiv: 'Next clips' }
-    : { lire: 'Lire : ', son: 'Activer le son', prec: 'Extraits précédents', suiv: 'Extraits suivants' };
+    ? { lire: 'Play: ', son: 'Turn sound on', clicSon: 'Click for sound', prec: 'Previous clips', suiv: 'Next clips' }
+    : { lire: 'Lire : ', son: 'Activer le son', clicSon: 'Clique pour le son', prec: 'Extraits précédents', suiv: 'Extraits suivants' };
   const survol = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let langueChoisie = en ? 'EN' : 'FR'; // par défaut, la langue de la page
 
@@ -44,59 +45,67 @@
     vignette.insertAdjacentHTML('beforeend',
       '<span class="video-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>');
     cadre.append(vignette, el('span', 'pastille video-langue', v.langue));
+    cadre.insertAdjacentHTML('beforeend',
+      '<span class="video-muet" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>' + t.clicSon + '</span>');
 
     let iframe = null;
     let pret = false;       // le lecteur a fini de charger
-    let enAttente = null;   // commande à envoyer dès qu'il est prêt
-    let sonActive = false;
+    let enAttente = [];     // commandes à envoyer dès qu'il est prêt
 
     function creerLecteur(muet) {
       iframe = document.createElement('iframe');
       const p = new URLSearchParams({
         autoplay: '1', mute: muet ? '1' : '0', playsinline: '1', rel: '0',
         loop: '1', playlist: v.youtube, enablejsapi: '1', origin: location.origin,
-        controls: muet ? '0' : '1', modestbranding: '1'
+        controls: '0', modestbranding: '1'
       });
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?' + p;
       iframe.title = v.titre;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      iframe.allowFullscreen = true;
       iframe.addEventListener('load', () => {
         pret = true;
-        if (enAttente) { commande(iframe, enAttente); enAttente = null; }
+        enAttente.forEach((f) => commande(iframe, f));
+        enAttente = [];
       });
       cadre.insertBefore(iframe, vignette);
     }
     function envoyer(func) {
-      if (pret) commande(iframe, func); else enAttente = func;
+      if (pret) commande(iframe, func); else enAttente.push(func);
+    }
+    // Le navigateur n'autorise le son qu'après un premier clic ou toucher sur la page
+    function sonPermis() {
+      return !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+    }
+    function jouer() {
+      const son = sonPermis();
+      cadre.classList.toggle('muet', !son);
+      if (!iframe) creerLecteur(!son);
+      else { if (son) envoyer('unMute'); envoyer('playVideo'); }
+      cadre.classList.add('en-lecture');
+    }
+    function arreter() {
+      if (iframe) envoyer('pauseVideo');
+      cadre.classList.remove('en-lecture');
     }
 
     if (survol) {
-      // Ordinateur : lecture muette au survol, pause à la sortie
-      bloc.addEventListener('mouseenter', () => {
-        if (!iframe) creerLecteur(true); else envoyer('playVideo');
-        cadre.classList.add('en-lecture');
-      });
-      bloc.addEventListener('mouseleave', () => {
-        if (iframe && !sonActive) {
-          envoyer('pauseVideo');
-          cadre.classList.remove('en-lecture');
-        }
-      });
-      // Clic : on remet le son et on laisse les commandes YouTube
+      // Ordinateur : lecture avec le son au survol, pause dès que la souris sort
+      bloc.addEventListener('mouseenter', jouer);
+      bloc.addEventListener('mouseleave', arreter);
+      // Un clic (si le son était encore bloqué) le débloque tout de suite
       vignette.addEventListener('click', () => {
-        if (!iframe) creerLecteur(true);
-        sonActive = true;
+        cadre.classList.remove('muet');
+        if (!iframe) creerLecteur(false);
         envoyer('unMute');
         envoyer('playVideo');
-        vignette.hidden = true;
+        cadre.classList.add('en-lecture');
       });
       vignette.setAttribute('title', t.son);
     } else {
-      // Cellulaire / tablette : un toucher lance la vidéo avec le son
+      // Cellulaire / tablette : un toucher lance la vidéo avec le son et les commandes
       vignette.addEventListener('click', () => {
-        sonActive = true;
-        creerLecteur(false);
+        if (!iframe) creerLecteur(false);
+        iframe.src = iframe.src.replace('controls=0', 'controls=1');
         vignette.hidden = true;
       });
     }
@@ -104,9 +113,9 @@
     // Remet la carte à zéro (miniature seule), par ex. quand on change de filtre
     function reinitialiser() {
       if (iframe) iframe.remove();
-      iframe = null; pret = false; enAttente = null; sonActive = false;
+      iframe = null; pret = false; enAttente = [];
       vignette.hidden = false;
-      cadre.classList.remove('en-lecture');
+      cadre.classList.remove('en-lecture', 'muet');
     }
 
     bloc.append(cadre);
