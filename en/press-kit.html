@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press kit — Fabrice Gaudillat, comedian</title>
+  <meta name="description" content="Press kit for Fabrice Gaudillat, stand-up comedian in Montreal: short and long bios, HD photos, booking contact.">
+  <link rel="canonical" href="https://www.fabricegaudillat.ca/en/press-kit.html">
+  <link rel="alternate" hreflang="en" href="https://www.fabricegaudillat.ca/en/press-kit.html">
+  <link rel="alternate" hreflang="fr" href="https://www.fabricegaudillat.ca/kit-media.html">
+  <meta property="og:title" content="Press kit — Fabrice Gaudillat, comedian">
+  <meta property="og:description" content="Press kit for Fabrice Gaudillat, stand-up comedian in Montreal: short and long bios, HD photos, booking contact.">
+  <meta property="og:image" content="https://www.fabricegaudillat.ca/images/partage.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=dev">
+</head>
+<body>
+<header class="entete">
+  <a class="logo" href="./">FABRICE GAUDILLAT</a>
+  <nav class="nav" aria-label="Menu">
+    <a href="./">← Back to the site</a>
+    <a class="langue" href="../kit-media.html" hreflang="fr" lang="fr">FR</a>
+  </nav>
+</header>
+<main class="kit-page">
+  <section>
+    <div class="wrap">
+      <h1 class="display">Press kit</h1>
+      <p class="kit-intro">For bookers, festivals and media. Feel free to use these texts as they are.</p>
+
+      <div class="kit-bloc">
+        <div class="kit-bloc-titre"><h2>Short bio</h2><button type="button" class="copier" data-cible="bio-courte">Copy</button></div>
+        <div id="bio-courte" class="kit-texte"><p>A former sailor in the French Navy, Fabrice Gaudillat traded the oceans for the stages of Montreal. Born in Burgundy, he started out in Dijon in 2016, sharpened his material in Marseille, then settled in Quebec, where he performs in both French and English, from Le Bordel Comédie Club to the Comedy Nest.</p></div>
+      </div>
+
+      <div class="kit-bloc">
+        <div class="kit-bloc-titre"><h2>Long bio</h2><button type="button" class="copier" data-cible="bio-longue">Copy</button></div>
+        <div id="bio-longue" class="kit-texte">
+          <p>“If I don&#x27;t try it, I&#x27;ll regret it.” That&#x27;s what Fabrice Gaudillat told himself in 2017, when he decided to put his life in France on hold and move to Quebec.</p>
+          <p>Born in Burgundy in 1984, he joined the French Navy in 2005, driven by a love of travel (and by a rather spectacular university dropout, but let&#x27;s not talk about that). For 13 years he sailed the seas and oceans, trying to reconcile three things that don&#x27;t get along: a love of travel, seasickness and a slight problem with authority.</p>
+          <p>Comedy came much earlier. Fabrice grew up in a modest family of troublemakers (“tannants,” as they say in Quebec). He first stepped on stage in 2016 in Dijon, at the “À toi l&#x27;honneur” nights run by the La Banane association, then kept performing in Marseille for a few years.</p>
+          <p>In love with Quebec culture long before his first trip there, he found the perfect playground in Montreal: a city where the French and English comedy scenes live side by side. He started out in French, then took on a new challenge in 2021: stand-up in English.</p>
+          <p>In 2018, he opened for Mike Ward at La Petite Église in Saint-Eustache, alongside Daniel Grenier. Coming off stage after a rough set, Mike reportedly told him: “Keep working.” So he did. He has also opened for Marina Rollman.</p>
+          <p>Since then, he has played Montreal&#x27;s most iconic comedy nights (Le Bordel Comédie Club, including its showcase nights, L&#x27;Abreuvoir, the Comedy Nest) and well beyond: Absolute Comedy in Ottawa, Comedy Bar in Toronto, The Comedy Studio in Boston, Le Ninkasi and the Saint-Jean Comédie Club in Quebec City, and Le Speaker in Lyon.</p>
+          <p>His dream: to cross Canada and part of the United States doing comedy in French and English. Not to get rich or famous, just to have fun, meet people and bring his audience together.</p>
+        </div>
+      </div>
+
+      <div class="kit-bloc" id="photos">
+        <div class="kit-bloc-titre"><h2>Photos</h2></div>
+        <div class="kit-photos">
+          <figure class="kit-photo">
+            <img src="../images/scene.jpg" alt="On stage — Fabrice Gaudillat" width="1600" height="1066" loading="lazy">
+            <figcaption><span>On stage · Photo: <a href="https://www.instagram.com/philippe.lebourdais/" target="_blank" rel="noopener">Philippe Le Bourdais</a></span><a class="btn btn-contour" href="../images/hd/fabrice-gaudillat-scene.jpg" download>Download in HD</a></figcaption>
+          </figure>
+          <figure class="kit-photo">
+            <img src="../images/portrait.jpg" alt="Headshot — Fabrice Gaudillat" width="640" height="960" loading="lazy">
+            <figcaption><span>Headshot · Photo: <a href="https://www.shotbykerv.ca/" target="_blank" rel="noopener">Shot by Kerv</a></span><a class="btn btn-contour" href="../images/hd/fabrice-gaudillat-portrait.jpg" download>Download in HD</a></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="kit-bloc">
+        <p class="kit-intro">Full 5–10 minute set and tech rider available on request.</p>
+        <span class="etiquette">Booking</span>
+        <a class="contact-lien" href="mailto:booking@fabricegaudillat.ca">booking@fabricegaudillat.ca</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  // Bouton « Copier » : copie le texte de la bio dans le presse-papiers
+  document.querySelectorAll('.copier').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var texte = document.getElementById(b.dataset.cible).innerText.trim();
+      navigator.clipboard.writeText(texte).then(function () {
+        var avant = b.textContent; b.textContent = 'Copied!';
+        setTimeout(function () { b.textContent = avant; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
