@@ -24,7 +24,7 @@ env:
   # MODE: "bientot"  → page d'attente sur fabricegaudillat.ca,
   #                     vrai site visible seulement sur /apercu-4df249/
   # MODE: "en-ligne" → le vrai site sur fabricegaudillat.ca
-  MODE: bientot
+  MODE: en-ligne
   APERCU: apercu-4df249
   AGENDA_ICS: https://calendar.google.com/calendar/ical/2c7597b46c7bde34f4ca2cb0eecd3e0b1885190879b788ccbee4aaaa14f5c9a6%40group.calendar.google.com/public/basic.ics
 
@@ -59,6 +59,9 @@ jobs:
             mv _vrai-site _site
           fi
           echo "Mode : $MODE" && find _site -name '*.html'
+
+      - name: Données structurées pour Google (fiche + shows)
+        run: python3 scripts/inject_seo.py "$( [ "$MODE" = "bientot" ] && echo "_site/$APERCU" || echo _site )"
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

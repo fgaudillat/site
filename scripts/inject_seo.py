@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Ajoute aux pages d'accueil (FR et EN) les données structurées pour Google :
+la fiche « Person » de Fabrice et un « ComedyEvent » par show à venir (lu dans shows.json).
+
+Usage : python3 scripts/inject_seo.py <dossier du site construit>
+"""
+import json
+import os
+import sys
+
+SITE = "https://www.fabricegaudillat.ca"
+RESEAUX = [
+    "https://www.instagram.com/fabrice_gaudillat/",
+    "https://www.tiktok.com/@fabrice.gaudillat",
+    "https://www.youtube.com/@fabrice_gaudillat",
+]
+
+
+def personne(en):
+    return {
+        "@type": "Person",
+        "@id": SITE + "/#fabrice",
+        "name": "Fabrice Gaudillat",
+        "url": SITE + ("/en/" if en else "/"),
+        "image": SITE + "/images/partage.jpg",
+        "jobTitle": "Stand-up comedian" if en else "Humoriste",
+        "knowsLanguage": ["fr", "en"],
+        "homeLocation": {"@type": "Place", "name": "Montréal, QC, Canada"},
+        "email": "mailto:booking@fabricegaudillat.ca",
+        "sameAs": RESEAUX,
+    }
+
+
+def evenement(s, en):
+    nom_lieu = s.get("salle") or (s.get("adresse") or "").split(",")[0].strip() or s.get("ville") or s["titre"]
+    lieu = {"@type": "Place", "name": nom_lieu,
+            "address": s.get("adresse") or s.get("ville") or "Québec, Canada"}
+    ev = {
+        "@type": "ComedyEvent",
+        "name": s["titre"],
+        "startDate": s.get("debut") or s["date"],
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": lieu,
+        "image": [SITE + "/images/partage.jpg"],
+        "performer": {"@id": SITE + "/#fabrice"},
+        "inLanguage": (s.get("langue") or "fr").lower(),
+        "description": ("Stand-up comedy with Fabrice Gaudillat." if en
+                        else "Spectacle d'humour avec Fabrice Gaudillat."),
+    }
+    if s.get("billets"):
+        ev["offers"] = {"@type": "Offer", "url": s["billets"], "availability": "https://schema.org/InStock"}
+    return ev
+
+
+def main(dossier):
+    with open(os.path.join(dossier, "shows.json"), encoding="utf-8") as f:
+        shows = json.load(f)
+    for page, en in [("index.html", False), ("en/index.html", True)]:
+        chemin = os.path.join(dossier, page)
+        if not os.path.exists(chemin):
+            continue
+        donnees = {"@context": "https://schema.org",
+                   "@graph": [personne(en)] + [evenement(s, en) for s in shows]}
+        bloc = ('<script type="application/ld+json">\n'
+                + json.dumps(donnees, ensure_ascii=False, indent=1).replace("</", "<\\/")
+                + "\n</script>\n</head>")
+        with open(chemin, encoding="utf-8") as f:
+            html = f.read()
+        html = html.replace("</head>", bloc, 1)
+        with open(chemin, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"{page} : fiche + {len(shows)} événement(s)")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -106,7 +106,8 @@ def main(src, sortie):
             continue
         titre = decoder(ev.get("SUMMARY", ("",))[0]).strip()
         description = decoder(ev.get("DESCRIPTION", ("",))[0])
-        salle, ville = salle_et_ville(decoder(ev.get("LOCATION", ("",))[0]))
+        lieu = decoder(ev.get("LOCATION", ("",))[0]).strip()
+        salle, ville = salle_et_ville(lieu)
         langue = champ(description, "Langue").upper()[:2]
         billets = champ(description, "Billets")
         shows.append({
@@ -115,6 +116,8 @@ def main(src, sortie):
             "titre": titre,
             "salle": salle if salle and salle.lower() not in titre.lower() else "",
             "ville": ville,
+            "adresse": lieu,
+            "debut": dt.isoformat() if avec_heure else dt.date().isoformat(),
             "langue": langue if langue in ("FR", "EN") else "",
             "billets": billets if billets.startswith("http") else "",
         })
