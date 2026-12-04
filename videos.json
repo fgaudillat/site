@@ -1,3 +1,5 @@
 [
-  { "fichier": "videos/couple-martine.mp4", "affiche": "videos/couple-martine.jpg", "langue": "FR", "titre": "Être en couple avec une Martine" }
+  { "fichier": "videos/hagrid.mp4", "affiche": "videos/hagrid.jpg", "langue": "FR", "titre": "Je m'appelle Fabrice Gaudillat" },
+  { "fichier": "videos/menti.mp4", "affiche": "videos/menti.jpg", "langue": "FR", "titre": "Je vous ai menti" },
+  { "fichier": "videos/couple-martine.mp4", "affiche": "videos/couple-martine.jpg", "langue": "FR", "titre": "Ma copine s'appelle Martine" }
 ]
