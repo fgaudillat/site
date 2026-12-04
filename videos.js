@@ -165,6 +165,7 @@
     }
     function arreter() {
       video.pause();
+      video.currentTime = 0; // la prochaine lecture repart du début
       cadre.classList.remove('en-lecture');
     }
 
@@ -183,6 +184,7 @@
 
     function reinitialiser() {
       video.pause();
+      if (video.currentTime) video.currentTime = 0;
       video.controls = false;
       vignette.hidden = false;
       cadre.classList.remove('en-lecture', 'muet');
