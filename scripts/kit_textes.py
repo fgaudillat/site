@@ -5,8 +5,8 @@ FR = {
     "courte": (
         "Ancien marin de la Marine nationale française, Fabrice Gaudillat a troqué les océans contre "
         "les scènes de Montréal. Né en Bourgogne, il fait ses débuts en 2016 à Dijon, se forge sur les "
-        "scènes marseillaises, puis s'installe au Québec, dont il devient citoyen en 2024. Il y joue en "
-        "français et, depuis 2021, en anglais, du Bordel Comédie Club au Comedy Nest."
+        "scènes marseillaises, puis s'installe au Québec et devient citoyen canadien en 2024. Il y joue "
+        "en français et, depuis 2021, en anglais, du Bordel Comédie Club au Comedy Nest."
     ),
     "longue": [
         "« Si je ne l'essaie pas, je vais le regretter. » En 2017, c'est avec cette idée en tête que "
@@ -24,7 +24,7 @@ FR = {
 
         "Épris de culture québécoise bien avant d'y avoir posé le pied, il s'installe à Montréal en 2019 "
         "et y trouve un terrain de jeu rêvé : une ville où les scènes francophone et anglophone se côtoient "
-        "au quotidien. Après s'y être fait les dents en français, il relève un nouveau défi en août 2021 en montant pour "
+        "au quotidien. Après s'y être fait les dents en français, il relève un nouveau défi en 2021 en montant pour "
         "la première fois sur scène en anglais.",
 
         "Avant même de s'installer, il avait goûté à la scène québécoise : en 2018, lors d'un voyage, il "
@@ -38,7 +38,7 @@ FR = {
         "au-delà : Absolute Comedy à Ottawa, Comedy Bar à Toronto, The Comedy Studio à Boston, le Ninkasi "
         "et le Saint-Jean Comédie Club à Québec, ou encore le Speaker à Lyon.",
 
-        "En août 2024, il prête serment et devient officiellement citoyen canadien : l'aventure "
+        "En 2024, il prête serment et devient officiellement citoyen canadien : l'aventure "
         "tentée en 2017 est devenue une histoire pour de bon.",
 
         "Son rêve ? Traverser le Canada et une partie des États-Unis, micro en main, en français comme en "
@@ -70,7 +70,7 @@ EN = {
 
         "In love with Quebec culture long before he ever set foot there, he moved to Montreal in 2019 and "
         "found the perfect playground: a city where the French and English comedy scenes rub shoulders every night. After "
-        "cutting his teeth in French, he took on a new challenge in August 2021, stepping on stage in "
+        "cutting his teeth in French, he took on a new challenge in 2021, stepping on stage in "
         "English for the first time.",
 
         "He had already had a taste of the Quebec scene: in 2018, on a trip, he opened for Mike Ward at "
@@ -83,7 +83,7 @@ EN = {
         "Absolute Comedy in Ottawa, Comedy Bar in Toronto, The Comedy Studio in Boston, Le Ninkasi and the "
         "Saint-Jean Comédie Club in Quebec City, and Le Speaker in Lyon.",
 
-        "In August 2024, he took the oath and officially became a Canadian citizen: the adventure he "
+        "In 2024, he took the oath and officially became a Canadian citizen: the adventure he "
         "dared to try in 2017 had turned into home.",
 
         "His dream? To cross Canada and part of the United States, mic in hand, in French and in English. "
