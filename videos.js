@@ -122,6 +122,67 @@
     return { v, bloc, reinitialiser };
   }
 
+
+  // Vidéo hébergée sur le site (fichier MP4) : lecteur du navigateur, pas de YouTube
+  function carteFichier(v) {
+    const bloc = el('div', 'video');
+    const cadre = el('div', 'video-cadre');
+    const video = document.createElement('video');
+    video.src = racine + v.fichier;
+    if (v.affiche) video.poster = racine + v.affiche;
+    video.preload = 'none';
+    video.playsInline = true;
+    video.loop = true;
+    video.setAttribute('aria-label', v.titre);
+    const vignette = el('button', 'video-lecture');
+    vignette.type = 'button';
+    vignette.setAttribute('aria-label', t.lire + v.titre);
+    vignette.insertAdjacentHTML('beforeend',
+      '<span class="video-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>');
+    cadre.append(video, vignette, el('span', 'pastille video-langue', v.langue));
+    cadre.insertAdjacentHTML('beforeend',
+      '<span class="video-muet" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>' + t.clicSon + '</span>');
+
+    function sonPermis() {
+      return !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+    }
+    function jouer(avecSon) {
+      video.muted = !avecSon;
+      cadre.classList.toggle('muet', !avecSon);
+      cadre.classList.add('en-lecture');
+      video.play().catch(() => {
+        // son refusé par le navigateur : on relance en muet
+        video.muted = true; cadre.classList.add('muet'); video.play().catch(() => {});
+      });
+    }
+    function arreter() {
+      video.pause();
+      cadre.classList.remove('en-lecture');
+    }
+
+    if (survol) {
+      bloc.addEventListener('mouseenter', () => jouer(sonPermis()));
+      bloc.addEventListener('mouseleave', arreter);
+      vignette.addEventListener('click', () => jouer(true));
+      vignette.setAttribute('title', t.son);
+    } else {
+      vignette.addEventListener('click', () => {
+        vignette.hidden = true;
+        video.controls = true;
+        jouer(true);
+      });
+    }
+
+    function reinitialiser() {
+      video.pause();
+      video.controls = false;
+      vignette.hidden = false;
+      cadre.classList.remove('en-lecture', 'muet');
+    }
+    bloc.append(cadre);
+    return { v, bloc, reinitialiser };
+  }
+
   function majFleches() {
     const max = piste.scrollWidth - piste.clientWidth;
     prec.disabled = piste.scrollLeft <= 2;
@@ -143,7 +204,7 @@
   fetch(racine + 'videos.json', { cache: 'no-cache' })
     .then((r) => r.json())
     .then((videos) => {
-      const cartes = videos.map(carte);
+      const cartes = videos.map((v) => (v.fichier ? carteFichier(v) : carte(v)));
       function afficher() {
         cartes.forEach((c) => c.reinitialiser());
         piste.replaceChildren(...cartes
@@ -153,6 +214,7 @@
         majFleches();
       }
       const langues = new Set(videos.map((v) => v.langue));
+      if (!videos.some((v) => v.langue === langueChoisie)) langueChoisie = '';
       if (filtre && langues.size > 1) {
         filtre.hidden = false;
         filtre.querySelectorAll('button').forEach((b) => {
