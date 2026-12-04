@@ -291,12 +291,31 @@ a.citation-auteur:hover { text-decoration: underline; }
   border: 1px solid var(--bordure);
 }
 .copier:hover { border-color: var(--jaune); color: var(--jaune); }
-.kit-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.kit-photo { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.kit-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
-.kit-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--gris); }
-.kit-photo figcaption a:not(.btn) { color: var(--gris); }
-.kit-photo .btn { font-size: 14px; padding: 10px 16px; }
+.kit-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; padding: 8px 0 40px; }
+.kit-photo {
+  position: relative; margin: 0; border-radius: 6px; overflow: hidden; background: #000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease; z-index: 1;
+}
+.kit-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.kit-photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 8px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  font-size: 9px; line-height: 1.3; color: var(--creme);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  opacity: 0; transition: opacity 0.2s;
+}
+.kit-photo figcaption a:not(.btn) { color: var(--creme); }
+.kit-photo .btn { white-space: nowrap; font-size: 9px; padding: 5px 8px; border-width: 1px; background: var(--jaune); border-color: var(--jaune); color: var(--noir); }
+/* au survol (ou au clavier) : la miniature grandit et le bouton de téléchargement apparaît */
+@media (hover: hover) {
+  .kit-photo:hover, .kit-photo:focus-within { transform: scale(1.9); z-index: 5; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7); }
+  .kit-photo:hover figcaption, .kit-photo:focus-within figcaption { opacity: 1; }
+}
+/* écran tactile : pas de survol, le bouton reste visible */
+@media (hover: none) {
+  .kit-photo figcaption { opacity: 1; font-size: 11px; }
+  .kit-photo .btn { font-size: 12px; padding: 6px 10px; }
+}
 
 /* Section Bio : carrousel de photos */
 .bio-carrousel { position: relative; display: block; }
