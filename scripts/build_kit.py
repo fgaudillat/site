@@ -65,6 +65,11 @@ MODELE = """<!doctype html>
   <meta property="og:title" content="{titre}">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://www.fabricegaudillat.ca/images/partage.jpg">
+  <link rel="icon" href="{racine}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{racine}favicon-32.png">
+  <link rel="apple-touch-icon" href="{racine}apple-touch-icon.png">
+  <link rel="manifest" href="{racine}site.webmanifest">
+  <meta name="theme-color" content="#121110">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
