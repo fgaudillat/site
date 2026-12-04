@@ -346,3 +346,5 @@ a.citation-auteur:hover { text-decoration: underline; }
 }
 .bio-point[aria-current="true"]::after { background: var(--creme); width: 20px; border-radius: 999px; }
 .bio-photo .credit { bottom: 34px; }
+.contact-colonnes > div { display: flex; flex-direction: column; }
+.contact-desc { margin-top: 4px; font-size: 14px; color: var(--gris); }
