@@ -27,11 +27,12 @@ FR = {
         "au quotidien. Après s'y être fait les dents en français, il relève un nouveau défi en 2021 en montant pour "
         "la première fois sur scène en anglais.",
 
-        "Avant même de s'installer, il avait goûté à la scène québécoise : en 2018, lors d'un voyage, il "
-        "assure la première partie de Mike Ward à la Petite Église de Saint-Eustache, aux côtés de Daniel "
-        "Grenier. La même année, il fait aussi la première partie de Marina Rollman. À sa sortie de scène "
-        "à Saint-Eustache, après un set "
-        "laborieux, Mike lui aurait glissé : « Continue de travailler. » Il l'a pris au mot.",
+        "Avant même de s'installer, il avait goûté à la scène québécoise : en 2018, lors d'un voyage, "
+        "Mike Ward, l'une de ses idoles québécoises, lui permet gentiment de faire sa première partie à la "
+        "Petite Église de Saint-Eustache, aux côtés de Daniel Grenier, malgré un évident manque "
+        "d'expérience. La même année, il fait aussi la première partie de Marina Rollman. À sa sortie de "
+        "scène à Saint-Eustache, après un set laborieux, Mike lui aurait glissé : « Continue de "
+        "travailler. » Il l'a pris au mot.",
 
         "Depuis, il enchaîne les soirées les plus emblématiques de Montréal (Le Bordel Comédie Club, où il "
         "se produit notamment aux soirées découvertes, L'Abreuvoir, le Comedy Nest) et s'exporte bien "
@@ -41,9 +42,9 @@ FR = {
         "En 2024, il prête serment et devient officiellement citoyen canadien : l'aventure "
         "tentée en 2017 est devenue une histoire pour de bon.",
 
-        "Son rêve ? Traverser le Canada et une partie des États-Unis, micro en main, en français comme en "
-        "anglais. Ni la gloire ni la fortune : juste le plaisir de s'amuser, de faire des rencontres et de "
-        "rassembler son public.",
+        "Son rêve ? Traverser le Canada et les États-Unis en Westfalia, micro en main, en français comme "
+        "en anglais, et faire un jour la première partie d'Emo Philips. Ni la gloire ni la fortune : juste "
+        "le plaisir de s'amuser, de faire des rencontres et de rassembler son public.",
     ],
 }
 
@@ -73,10 +74,11 @@ EN = {
         "cutting his teeth in French, he took on a new challenge in 2021, stepping on stage in "
         "English for the first time.",
 
-        "He had already had a taste of the Quebec scene: in 2018, on a trip, he opened for Mike Ward at "
-        "La Petite Église in Saint-Eustache, alongside Daniel Grenier. That same year, he also opened for "
-        "Marina Rollman. As he came off stage in Saint-Eustache after a rough set, Mike "
-        "reportedly told him: “Keep working.” He took him at his word.",
+        "He had already had a taste of the Quebec scene: in 2018, on a trip, Mike Ward, one of his Quebec "
+        "comedy idols, kindly let him open his show at La Petite Église in Saint-Eustache, alongside Daniel "
+        "Grenier, despite an obvious lack of experience. That same year, he also opened for Marina Rollman. "
+        "As he came off stage in Saint-Eustache after a rough set, Mike reportedly told him: “Keep "
+        "working.” He took him at his word.",
 
         "Since then, he has played Montreal's most iconic comedy nights (Le Bordel Comédie Club, "
         "including its showcase nights, L'Abreuvoir, the Comedy Nest) and taken his act well beyond: "
@@ -86,7 +88,8 @@ EN = {
         "In 2024, he took the oath and officially became a Canadian citizen: the adventure he "
         "dared to try in 2017 had turned into home.",
 
-        "His dream? To cross Canada and part of the United States, mic in hand, in French and in English. "
-        "Not for fame or fortune, just for the fun of it, to meet people and bring his audience together.",
+        "His dream? To cross Canada and the United States in a Westfalia camper van, mic in hand, in French "
+        "and in English, and to open for Emo Philips one day. Not for fame or fortune, just for the fun of "
+        "it, to meet people and bring his audience together.",
     ],
 }
