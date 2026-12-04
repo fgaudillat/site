@@ -137,6 +137,14 @@
     const vignette = el('button', 'video-lecture');
     vignette.type = 'button';
     vignette.setAttribute('aria-label', t.lire + v.titre);
+    // la miniature recouvre la vidéo ; elle s'efface pendant la lecture et revient à l'arrêt
+    if (v.affiche) {
+      const mini = el('img');
+      mini.src = racine + v.affiche;
+      mini.alt = '';
+      mini.loading = 'lazy';
+      vignette.append(mini);
+    }
     vignette.insertAdjacentHTML('beforeend',
       '<span class="video-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>');
     cadre.append(video, vignette, el('span', 'pastille video-langue', v.langue));
