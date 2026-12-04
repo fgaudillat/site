@@ -104,7 +104,7 @@ MODELE = """<!doctype html>
       </div>
 
       <div class="kit-bloc">
-        <p class="kit-intro">{demo} <a href="https://youtu.be/yjSh4kJtcEA" target="_blank" rel="noopener">{demo_lien}</a></p>
+        <p class="kit-intro">{demo} <a href="https://youtu.be/yjSh4kJtcEA" data-video="yjSh4kJtcEA">{demo_lien}</a></p>
         <span class="etiquette">{contact}</span>
         <a class="contact-lien" href="mailto:booking@fabricegaudillat.ca">booking@fabricegaudillat.ca</a>
       </div>
@@ -123,6 +123,7 @@ MODELE = """<!doctype html>
     }});
   }});
 </script>
+<script src="{racine}lecteur-video.js?v=dev"></script>
 </body>
 </html>
 """
