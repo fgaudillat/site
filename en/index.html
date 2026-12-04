@@ -43,6 +43,13 @@
       <p class="surtitre">Stand-up comedian · Montreal</p>
       <h1 class="display">Fabrice<br>Gaudillat</h1>
       <p class="accroche">A furball with a microphone. And it's bilingual.</p>
+      <div class="rodage">
+        <p class="rodage-texte">Working on my first hour since 2016. It's coming along.</p>
+        <div class="rodage-ligne">
+          <div class="rodage-barre" role="progressbar" aria-label="First hour progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-cible="73"><span class="rodage-plein"></span></div>
+          <span class="rodage-pourcent">0 %</span>
+        </div>
+      </div>
       <div class="boutons">
         <a class="btn btn-plein" href="#shows">See dates</a>
         <a class="btn btn-contour" href="#kit">Book me</a>
@@ -190,6 +197,7 @@
 <script src="../videos.js?v=dev"></script>
 <script src="../bio-carrousel.js?v=dev"></script>
 <script src="../lecteur-video.js?v=dev"></script>
+<script src="../rodage.js?v=dev"></script>
 <script>
   // Retient la langue choisie avec le bouton FR/EN
   document.querySelector('.langue').addEventListener('click', function () {

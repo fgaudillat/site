@@ -364,3 +364,21 @@ a.citation-auteur:hover { text-decoration: underline; }
   background: transparent; color: var(--creme); border: 1px solid var(--bordure);
 }
 .lecteur-fermer:hover { border-color: var(--jaune); color: var(--jaune); }
+
+/* Barre « En rodage de ma première heure » */
+.rodage { display: flex; flex-direction: column; gap: 10px; max-width: 460px; }
+.rodage-texte { margin: 0; font-size: 15px; color: var(--gris); }
+.rodage-ligne { display: flex; align-items: center; gap: 14px; }
+.rodage-barre {
+  flex: 1; height: 12px; border-radius: 999px; overflow: hidden;
+  background: var(--trait); border: 1px solid var(--bordure);
+}
+.rodage-plein {
+  display: block; height: 100%; width: 0; border-radius: 999px; background: var(--jaune);
+  background-image: repeating-linear-gradient(-45deg, rgba(18, 17, 16, 0.18) 0 8px, transparent 8px 16px);
+  background-size: 22px 22px; animation: rodage-rayures 1.2s linear infinite;
+  transition: width 0.6s ease;
+}
+.rodage-pourcent { min-width: 64px; font-family: Anton, Impact, sans-serif; font-size: 22px; color: var(--jaune); }
+@keyframes rodage-rayures { to { background-position: 22px 0; } }
+@media (prefers-reduced-motion: reduce) { .rodage-plein { animation: none; transition: none; } }

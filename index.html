@@ -56,6 +56,13 @@
       <p class="surtitre">Humoriste · Montréal</p>
       <h1 class="display">Fabrice<br>Gaudillat</h1>
       <p class="accroche">Une boule de poils avec un micro. Et ça parle deux langues.</p>
+      <div class="rodage">
+        <p class="rodage-texte">En rodage de ma première heure depuis 2016. Ça avance.</p>
+        <div class="rodage-ligne">
+          <div class="rodage-barre" role="progressbar" aria-label="Avancement de la première heure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-cible="73"><span class="rodage-plein"></span></div>
+          <span class="rodage-pourcent">0 %</span>
+        </div>
+      </div>
       <div class="boutons">
         <a class="btn btn-plein" href="#shows">Voir les dates</a>
         <a class="btn btn-contour" href="#kit">Me booker</a>
@@ -203,6 +210,7 @@
 <script src="videos.js?v=dev"></script>
 <script src="bio-carrousel.js?v=dev"></script>
 <script src="lecteur-video.js?v=dev"></script>
+<script src="rodage.js?v=dev"></script>
 <script>
   // Retient la langue choisie avec le bouton FR/EN
   document.querySelector('.langue').addEventListener('click', function () {
