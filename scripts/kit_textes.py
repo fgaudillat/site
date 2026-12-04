@@ -22,13 +22,15 @@ FR = {
         "aux soirées « À toi l'honneur » de La Banane de Dijon, avant de roder son matériel pendant "
         "plusieurs années sur les scènes marseillaises.",
 
-        "Épris de culture québécoise bien avant d'avoir posé le pied au Québec, il trouve à Montréal un "
-        "terrain de jeu rêvé : une ville où les scènes francophone et anglophone se côtoient au quotidien. "
-        "Après s'y être fait les dents en français, il relève un nouveau défi en août 2021 en montant pour "
+        "Épris de culture québécoise bien avant d'y avoir posé le pied, il s'installe à Montréal en 2019 "
+        "et y trouve un terrain de jeu rêvé : une ville où les scènes francophone et anglophone se côtoient "
+        "au quotidien. Après s'y être fait les dents en français, il relève un nouveau défi en août 2021 en montant pour "
         "la première fois sur scène en anglais.",
 
-        "En 2018, il assure les premières parties de Marina Rollman et de Mike Ward, cette dernière à la "
-        "Petite Église de Saint-Eustache, aux côtés de Daniel Grenier. À sa sortie de scène, après un set "
+        "Avant même de s'installer, il avait goûté à la scène québécoise : en 2018, lors d'un voyage, il "
+        "assure la première partie de Mike Ward à la Petite Église de Saint-Eustache, aux côtés de Daniel "
+        "Grenier. La même année, il fait aussi la première partie de Marina Rollman. À sa sortie de scène "
+        "à Saint-Eustache, après un set "
         "laborieux, Mike lui aurait glissé : « Continue de travailler. » Il l'a pris au mot.",
 
         "Depuis, il enchaîne les soirées les plus emblématiques de Montréal (Le Bordel Comédie Club, où il "
@@ -63,13 +65,14 @@ EN = {
         "Dijon, at the “À toi l'honneur” nights run by La Banane de Dijon, then spent several years "
         "sharpening his material on the stages of Marseille.",
 
-        "In love with Quebec culture long before he ever set foot there, he found the perfect playground "
-        "in Montreal: a city where the French and English comedy scenes rub shoulders every night. After "
+        "In love with Quebec culture long before he ever set foot there, he moved to Montreal in 2019 and "
+        "found the perfect playground: a city where the French and English comedy scenes rub shoulders every night. After "
         "cutting his teeth in French, he took on a new challenge in August 2021, stepping on stage in "
         "English for the first time.",
 
-        "In 2018, he opened for Marina Rollman and for Mike Ward, the latter at La Petite Église in "
-        "Saint-Eustache, alongside Daniel Grenier. As he came off stage after a rough set, Mike "
+        "He had already had a taste of the Quebec scene: in 2018, on a trip, he opened for Mike Ward at "
+        "La Petite Église in Saint-Eustache, alongside Daniel Grenier. That same year, he also opened for "
+        "Marina Rollman. As he came off stage in Saint-Eustache after a rough set, Mike "
         "reportedly told him: “Keep working.” He took him at his word.",
 
         "Since then, he has played Montreal's most iconic comedy nights (Le Bordel Comédie Club, "

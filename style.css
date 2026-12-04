@@ -297,3 +297,33 @@ a.citation-auteur:hover { text-decoration: underline; }
 .kit-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--gris); }
 .kit-photo figcaption a:not(.btn) { color: var(--gris); }
 .kit-photo .btn { font-size: 14px; padding: 10px 16px; }
+
+/* Section Bio : carrousel de photos */
+.bio-carrousel { position: relative; display: block; }
+.bio-piste {
+  display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; border-radius: 6px;
+}
+.bio-piste::-webkit-scrollbar { display: none; }
+.bio-photo { position: relative; flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: start; }
+.bio-photo img { width: 100%; height: 100%; object-fit: cover; }
+.bio-prec, .bio-suiv {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(18, 17, 16, 0.6); color: var(--creme); border: 0;
+  opacity: 0; transition: opacity 0.2s;
+}
+.bio-prec { left: 10px; }
+.bio-suiv { right: 10px; }
+.bio-carrousel:hover .bio-prec, .bio-carrousel:hover .bio-suiv,
+.bio-prec:focus-visible, .bio-suiv:focus-visible { opacity: 1; }
+@media (hover: none) { .bio-prec, .bio-suiv { opacity: 1; } }
+.bio-points { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 2; display: flex; justify-content: center; }
+.bio-point { width: 28px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.bio-point::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: rgba(244, 239, 230, 0.45); transition: width 0.3s, background 0.3s;
+}
+.bio-point[aria-current="true"]::after { background: var(--creme); width: 20px; border-radius: 999px; }
+.bio-photo .credit { bottom: 34px; }

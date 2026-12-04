@@ -97,9 +97,20 @@
 
   <section id="bio">
     <div class="wrap bio-grille">
-      <div class="portrait">
-        <img src="images/portrait.jpg" alt="Portrait de Fabrice Gaudillat" width="640" height="960" loading="lazy">
-        <p class="credit">Photo : <a href="https://www.shotbykerv.ca/" target="_blank" rel="noopener">Shot by Kerv</a></p>
+      <div class="portrait bio-carrousel" role="region" aria-roledescription="carrousel" aria-label="Photos de Fabrice Gaudillat">
+        <div class="bio-piste">
+          <figure class="bio-photo">
+            <img src="images/portrait.jpg" alt="Portrait de Fabrice Gaudillat" width="640" height="960" loading="lazy">
+            <p class="credit">Photo : <a href="https://www.shotbykerv.ca/" target="_blank" rel="noopener">Shot by Kerv</a></p>
+          </figure>
+          <figure class="bio-photo">
+            <img src="images/scene.jpg" alt="Fabrice Gaudillat sur scène, micro en main" width="1600" height="1066" loading="lazy" style="object-position: 68% 30%">
+            <p class="credit">Photo : <a href="https://www.instagram.com/philippe.lebourdais/" target="_blank" rel="noopener">Philippe Le Bourdais</a></p>
+          </figure>
+        </div>
+        <button type="button" class="bio-prec" aria-label="Photo précédente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="bio-suiv" aria-label="Photo suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="bio-points"></div>
       </div>
       <div class="bio-texte">
         <h2 class="display">Bio</h2>
@@ -161,6 +172,7 @@
 <script src="shows.js?v=dev"></script>
 <script src="citations.js?v=dev"></script>
 <script src="videos.js?v=dev"></script>
+<script src="bio-carrousel.js?v=dev"></script>
 <script>
   // Retient la langue choisie avec le bouton FR/EN
   document.querySelector('.langue').addEventListener('click', function () {
