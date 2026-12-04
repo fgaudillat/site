@@ -22,7 +22,7 @@ PAGES = [
               "courte": "Bio courte", "longue": "Bio longue", "copier": "Copier", "copie": "Copié !",
               "photos": "Photos", "telecharger": "Télécharger en HD", "credit": "Photo :",
               "scene": "Sur scène", "portrait": "Portrait",
-              "demo": "Set complet de 5 à 10 minutes et fiche technique disponibles sur demande.",
+              "demo": "Set complet de 5 à 10 minutes disponible sur demande.",
               "contact": "Booking", "nav_aria": "Menu"},
     },
     {
@@ -36,7 +36,7 @@ PAGES = [
               "courte": "Short bio", "longue": "Long bio", "copier": "Copy", "copie": "Copied!",
               "photos": "Photos", "telecharger": "Download in HD", "credit": "Photo:",
               "scene": "On stage", "portrait": "Headshot",
-              "demo": "Full 5–10 minute set and tech rider available on request.",
+              "demo": "Full 5–10 minute set available on request.",
               "contact": "Booking", "nav_aria": "Menu"},
     },
 ]
