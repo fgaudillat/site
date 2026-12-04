@@ -5,8 +5,8 @@ FR = {
     "courte": (
         "Ancien marin de la Marine nationale française, Fabrice Gaudillat a troqué les océans contre "
         "les scènes de Montréal. Né en Bourgogne, il fait ses débuts en 2016 à Dijon, se forge sur les "
-        "scènes marseillaises, puis s'installe au Québec, où il joue en français et, depuis 2021, en "
-        "anglais, du Bordel Comédie Club au Comedy Nest."
+        "scènes marseillaises, puis s'installe au Québec, dont il devient citoyen en 2024. Il y joue en "
+        "français et, depuis 2021, en anglais, du Bordel Comédie Club au Comedy Nest."
     ),
     "longue": [
         "« Si je ne l'essaie pas, je vais le regretter. » En 2017, c'est avec cette idée en tête que "
@@ -38,6 +38,9 @@ FR = {
         "au-delà : Absolute Comedy à Ottawa, Comedy Bar à Toronto, The Comedy Studio à Boston, le Ninkasi "
         "et le Saint-Jean Comédie Club à Québec, ou encore le Speaker à Lyon.",
 
+        "En août 2024, il prête serment et devient officiellement citoyen canadien : l'aventure "
+        "tentée en 2017 est devenue une histoire pour de bon.",
+
         "Son rêve ? Traverser le Canada et une partie des États-Unis, micro en main, en français comme en "
         "anglais. Ni la gloire ni la fortune : juste le plaisir de s'amuser, de faire des rencontres et de "
         "rassembler son public.",
@@ -48,8 +51,8 @@ EN = {
     "courte": (
         "A former French Navy sailor, Fabrice Gaudillat traded the oceans for the stages of Montreal. "
         "Born in Burgundy, he started out in Dijon in 2016, honed his craft in Marseille, then settled in "
-        "Quebec, where he performs in French and, since 2021, in English, from Le Bordel Comédie Club to "
-        "the Comedy Nest."
+        "Quebec and became a Canadian citizen in 2024. He performs in French and, since 2021, in English, "
+        "from Le Bordel Comédie Club to the Comedy Nest."
     ),
     "longue": [
         "“If I don't try it, I'll regret it.” In 2017, with that thought in mind, Fabrice Gaudillat put "
@@ -79,6 +82,9 @@ EN = {
         "including its showcase nights, L'Abreuvoir, the Comedy Nest) and taken his act well beyond: "
         "Absolute Comedy in Ottawa, Comedy Bar in Toronto, The Comedy Studio in Boston, Le Ninkasi and the "
         "Saint-Jean Comédie Club in Quebec City, and Le Speaker in Lyon.",
+
+        "In August 2024, he took the oath and officially became a Canadian citizen: the adventure he "
+        "dared to try in 2017 had turned into home.",
 
         "His dream? To cross Canada and part of the United States, mic in hand, in French and in English. "
         "Not for fame or fortune, just for the fun of it, to meet people and bring his audience together.",
