@@ -42,8 +42,14 @@ PAGES = [
 ]
 
 PHOTOS = [
-    ("scene", "images/scene.jpg", "images/hd/fabrice-gaudillat-scene.jpg", "Philippe Le Bourdais", "https://www.instagram.com/philippe.lebourdais/", "1600", "1066"),
-    ("portrait", "images/portrait.jpg", "images/hd/fabrice-gaudillat-portrait.jpg", "Shot by Kerv", "https://www.shotbykerv.ca/", "640", "960"),
+    # (clé de légende, image du site, image HD, crédit, lien du crédit, largeur, hauteur)
+    ("portrait", "images/bio/portrait-sourire.jpg", "images/hd/fabrice-gaudillat-portrait-sourire.jpg", "Shot by Kerv", "https://www.shotbykerv.ca/", "640", "960"),
+    ("portrait", "images/bio/portrait.jpg", "images/hd/fabrice-gaudillat-portrait.jpg", "Shot by Kerv", "https://www.shotbykerv.ca/", "640", "960"),
+    ("portrait", "images/bio/portrait-mains.jpg", "images/hd/fabrice-gaudillat-portrait-mains.jpg", "Shot by Kerv", "https://www.shotbykerv.ca/", "640", "960"),
+    ("portrait", "images/bio/portrait-bras-croises.jpg", "images/hd/fabrice-gaudillat-portrait-bras-croises.jpg", "Shot by Kerv", "https://www.shotbykerv.ca/", "640", "960"),
+    ("portrait", "images/bio/portrait-noir-blanc.jpg", "images/hd/fabrice-gaudillat-portrait-noir-blanc.jpg", "Shot by Kerv", "https://www.shotbykerv.ca/", "640", "960"),
+    ("scene", "images/bio/scene-micro.jpg", "images/hd/fabrice-gaudillat-scene-micro.jpg", "Philippe Le Bourdais", "https://www.instagram.com/philippe.lebourdais/", "1200", "800"),
+    ("scene", "images/bio/scene-chemise.jpg", "images/hd/fabrice-gaudillat-scene-chemise.jpg", "", "", "800", "1200"),
 ]
 
 MODELE = """<!doctype html>
@@ -129,10 +135,11 @@ def main():
         e = html.escape
         photos = []
         for cle, img, hd, credit, lien, w, h in PHOTOS:
+            legende = f'{e(t[cle])} · {e(t["credit"])} <a href="{lien}" target="_blank" rel="noopener">{e(credit)}</a>' if credit else e(t[cle])
             photos.append(
                 f'          <figure class="kit-photo">\n'
                 f'            <img src="{p["racine"]}{img}" alt="{e(t[cle])} — Fabrice Gaudillat" width="{w}" height="{h}" loading="lazy">\n'
-                f'            <figcaption><span>{e(t[cle])} · {e(t["credit"])} <a href="{lien}" target="_blank" rel="noopener">{e(credit)}</a></span>'
+                f'            <figcaption><span>{legende}</span>'
                 f'<a class="btn btn-contour" href="{p["racine"]}{hd}" download>{e(t["telecharger"])}</a></figcaption>\n'
                 f'          </figure>')
         page = MODELE.format(
