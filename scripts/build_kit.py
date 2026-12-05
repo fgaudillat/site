@@ -22,7 +22,7 @@ PAGES = [
               "courte": "Bio courte", "longue": "Bio longue", "copier": "Copier", "copie": "Copié !",
               "photos": "Photos", "telecharger": "Télécharger en HD", "credit": "Photo :",
               "scene": "Sur scène", "portrait": "Portrait",
-              "demo": "Set démo en anglais, au Comedy Nest :", "demo_lien": "voir la vidéo",
+              "demo_en": "Set en anglais (8 min), au Comedy Nest :", "demo_fr": "Set en français (8 min), au Bordel Comédie Club :", "demo_lien": "voir la vidéo",
               "contact": "Booking", "nav_aria": "Menu"},
     },
     {
@@ -36,7 +36,7 @@ PAGES = [
               "courte": "Short bio", "longue": "Long bio", "copier": "Copy", "copie": "Copied!",
               "photos": "Photos", "telecharger": "Download in HD", "credit": "Photo:",
               "scene": "On stage", "portrait": "Headshot",
-              "demo": "Demo set at the Comedy Nest:", "demo_lien": "watch the video",
+              "demo_en": "Set in English (8 min), at the Comedy Nest:", "demo_fr": "Set in French (8 min), at Le Bordel Comédie Club:", "demo_lien": "watch the video",
               "contact": "Booking", "nav_aria": "Menu"},
     },
 ]
@@ -109,7 +109,8 @@ MODELE = """<!doctype html>
       </div>
 
       <div class="kit-bloc">
-        <p class="kit-intro">{demo} <a href="https://youtu.be/yjSh4kJtcEA" data-video="yjSh4kJtcEA">{demo_lien}</a></p>
+        <p class="kit-intro">{demo_en} <a href="https://youtu.be/FikYuOsk_lA" data-video="FikYuOsk_lA">{demo_lien}</a></p>
+        <p class="kit-intro">{demo_fr} <a href="https://youtu.be/UvBoZbkQKrQ" data-video="UvBoZbkQKrQ">{demo_lien}</a></p>
         <span class="etiquette">{contact}</span>
         <a class="contact-lien" href="mailto:booking@fabricegaudillat.ca">booking@fabricegaudillat.ca</a>
       </div>
@@ -157,7 +158,7 @@ def main():
             courte_h=e(t["courte"]), longue_h=e(t["longue"]), copier=e(t["copier"]), copie=t["copie"],
             courte=e(tx["courte"]),
             longue="\n".join(f"          <p>{e(par)}</p>" for par in tx["longue"]),
-            photos_h=e(t["photos"]), photos="\n".join(photos), demo=e(t["demo"]), demo_lien=e(t["demo_lien"]), contact=e(t["contact"]),
+            photos_h=e(t["photos"]), photos="\n".join(photos), demo_en=e(t["demo_en"]), demo_fr=e(t["demo_fr"]), demo_lien=e(t["demo_lien"]), contact=e(t["contact"]),
         )
         if p["lang"] == "en":
             page = page.replace('href="press-kit.html"', 'href="press-kit.html"')
