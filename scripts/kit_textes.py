@@ -37,7 +37,9 @@ FR = {
         "Depuis, il enchaîne les soirées les plus emblématiques de Montréal (Le Bordel Comédie Club, où il "
         "se produit notamment aux soirées découvertes, L'Abreuvoir, le Comedy Nest) et s'exporte bien "
         "au-delà : Absolute Comedy à Ottawa, Comedy Bar à Toronto, The Comedy Studio à Boston, le Ninkasi "
-        "et le Saint-Jean Comédie Club à Québec, ou encore le Speaker à Lyon.",
+        "et le Saint-Jean Comédie Club à Québec, ou encore le Speaker à Lyon. Parmi ses moments forts : l'Olympia de Montréal, "
+        "devant 1 200 personnes, le temps d'une minute dans le cadre du spectacle « 100 humoristes en "
+        "100 minutes ». Il n'y a pas de petite victoire.",
 
         "En 2024, il prête serment et devient officiellement citoyen canadien : l'aventure "
         "tentée en 2017 est devenue une histoire pour de bon.",
@@ -83,7 +85,9 @@ EN = {
         "Since then, he has played Montreal's most iconic comedy nights (Le Bordel Comédie Club, "
         "including its showcase nights, L'Abreuvoir, the Comedy Nest) and taken his act well beyond: "
         "Absolute Comedy in Ottawa, Comedy Bar in Toronto, The Comedy Studio in Boston, Le Ninkasi and the "
-        "Saint-Jean Comédie Club in Quebec City, and Le Speaker in Lyon.",
+        "Saint-Jean Comédie Club in Quebec City, and Le Speaker in Lyon. One of his highlights: the Olympia in Montreal, in front of "
+        "1,200 people, for exactly one minute as part of the “100 humoristes en 100 minutes” show. No "
+        "victory is too small.",
 
         "In 2024, he took the oath and officially became a Canadian citizen: the adventure he "
         "dared to try in 2017 had turned into home.",
