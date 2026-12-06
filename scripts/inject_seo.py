@@ -33,6 +33,19 @@ def personne(en):
     }
 
 
+def site_web(en):
+    # Nom du site affiché par Google au-dessus du résultat
+    return {
+        "@type": "WebSite",
+        "@id": SITE + "/#site",
+        "name": "Fabrice Gaudillat",
+        "alternateName": ["Fabrice Gaudillat humoriste", "fabricegaudillat.ca"],
+        "url": SITE + "/",
+        "inLanguage": ["fr", "en"],
+        "about": {"@id": SITE + "/#fabrice"},
+    }
+
+
 def evenement(s, en):
     nom_lieu = s.get("salle") or (s.get("adresse") or "").split(",")[0].strip() or s.get("ville") or s["titre"]
     lieu = {"@type": "Place", "name": nom_lieu,
@@ -79,7 +92,7 @@ def main(dossier):
         if not os.path.exists(chemin):
             continue
         donnees = {"@context": "https://schema.org",
-                   "@graph": [personne(en)] + [evenement(s, en) for s in shows]}
+                   "@graph": [site_web(en), personne(en)] + [evenement(s, en) for s in shows]}
         bloc = ('<script type="application/ld+json">\n'
                 + json.dumps(donnees, ensure_ascii=False, indent=1).replace("</", "<\\/")
                 + "\n</script>\n</head>")
