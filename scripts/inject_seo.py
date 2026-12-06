@@ -60,8 +60,8 @@ def evenement(s, en):
         "description": ("Stand-up comedy with Fabrice Gaudillat." if en
                         else "Spectacle d'humour avec Fabrice Gaudillat."),
     }
-    if s.get("billets"):
-        offre = {"@type": "Offer", "url": s["billets"],
+    if s.get("billets") or s.get("prix"):
+        offre = {"@type": "Offer", "url": s.get("billets") or SITE + ("/en/" if en else "/") + "#shows",
                  "availability": "https://schema.org/InStock", "priceCurrency": "CAD"}
         if s.get("prix"):
             offre["price"] = s["prix"]
