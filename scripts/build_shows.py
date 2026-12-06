@@ -8,6 +8,7 @@ Ce qui est lu dans chaque événement :
   - Lieu         → « Salle, adresse…, Ville, QC H0H 0H0 » : on en tire la salle et la ville
   - Description  → « Langue : FR » ou « Langue : EN »
                    « Billets : https://… » (facultatif)
+                   « Prix : 20 » ou « Prix : Gratuit » (facultatif, en dollars canadiens)
 Seuls les événements à venir sont gardés. Aucune dépendance externe.
 """
 import json
@@ -75,6 +76,29 @@ def debut(ev):
     return dt.astimezone(TZ), True
 
 
+def instant(ev, cle):
+    """Lit DTEND, CREATED… ; renvoie None si absent ou sans heure."""
+    if cle not in ev:
+        return None
+    valeur, params = ev[cle]
+    if params.get("VALUE") == "DATE" or len(valeur) == 8:
+        return None
+    if valeur.endswith("Z"):
+        dt = datetime.strptime(valeur, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+    else:
+        dt = datetime.strptime(valeur, "%Y%m%dT%H%M%S").replace(tzinfo=ZoneInfo(params.get("TZID", "America/Toronto")))
+    return dt.astimezone(TZ)
+
+
+def prix(texte):
+    if not texte:
+        return ""
+    if re.match(r"(gratuit|free|0+([.,]0+)?\s*\$?)$", texte.strip(), re.I):
+        return "0"
+    m = re.search(r"\d+(?:[.,]\d{1,2})?", texte)
+    return m.group(0).replace(",", ".") if m else ""
+
+
 def salle_et_ville(lieu):
     morceaux = [m.strip() for m in lieu.split(",") if m.strip()]
     if not morceaux:
@@ -110,6 +134,8 @@ def main(src, sortie):
         salle, ville = salle_et_ville(lieu)
         langue = champ(description, "Langue").upper()[:2]
         billets = champ(description, "Billets")
+        fin = instant(ev, "DTEND") if avec_heure else None
+        cree = instant(ev, "CREATED")
         shows.append({
             "date": dt.date().isoformat(),
             "heure": dt.strftime("%H:%M") if avec_heure else "",
@@ -120,6 +146,9 @@ def main(src, sortie):
             "debut": dt.isoformat() if avec_heure else dt.date().isoformat(),
             "langue": langue if langue in ("FR", "EN") else "",
             "billets": billets if billets.startswith("http") else "",
+            "fin": fin.isoformat() if fin else "",
+            "prix": prix(champ(description, "Prix")),
+            "en_vente": cree.isoformat() if cree else "",
         })
     shows.sort(key=lambda s: (s["date"], s["heure"]))
     with open(sortie, "w", encoding="utf-8") as f:

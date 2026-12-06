@@ -28,8 +28,9 @@ Dans l'agenda PUBLIC, pour chaque show payé confirmé :
   ```
   Langue : FR
   Billets : https://lien-vers-la-billetterie
+  Prix : 20          (ou « Prix : Gratuit »)
   ```
-  (la ligne Billets est facultative)
+  (les lignes Billets et Prix sont facultatives ; Prix sert à Google)
 
 N'y mets jamais de cachet ni de nom de booker : tout ce qui est dans cet agenda est public.
 

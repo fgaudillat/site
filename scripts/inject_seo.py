@@ -7,6 +7,7 @@ Usage : python3 scripts/inject_seo.py <dossier du site construit>
 import json
 import os
 import sys
+from datetime import datetime, timedelta
 
 SITE = "https://www.fabricegaudillat.ca"
 RESEAUX = [
@@ -36,21 +37,37 @@ def evenement(s, en):
     nom_lieu = s.get("salle") or (s.get("adresse") or "").split(",")[0].strip() or s.get("ville") or s["titre"]
     lieu = {"@type": "Place", "name": nom_lieu,
             "address": s.get("adresse") or s.get("ville") or "Québec, Canada"}
+    debut = s.get("debut") or s["date"]
+    fin = s.get("fin")
+    if not fin:
+        try:  # durée par défaut : 2 h
+            fin = (datetime.fromisoformat(debut) + timedelta(hours=2)).isoformat()
+        except ValueError:
+            fin = debut
     ev = {
         "@type": "ComedyEvent",
         "name": s["titre"],
-        "startDate": s.get("debut") or s["date"],
+        "startDate": debut,
+        "endDate": fin,
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": lieu,
         "image": [SITE + "/images/partage.jpg"],
         "performer": {"@id": SITE + "/#fabrice"},
+        "organizer": {"@type": "Organization", "name": nom_lieu,
+                      "url": s.get("billets") or SITE + ("/en/" if en else "/")},
         "inLanguage": (s.get("langue") or "fr").lower(),
         "description": ("Stand-up comedy with Fabrice Gaudillat." if en
                         else "Spectacle d'humour avec Fabrice Gaudillat."),
     }
     if s.get("billets"):
-        ev["offers"] = {"@type": "Offer", "url": s["billets"], "availability": "https://schema.org/InStock"}
+        offre = {"@type": "Offer", "url": s["billets"],
+                 "availability": "https://schema.org/InStock", "priceCurrency": "CAD"}
+        if s.get("prix"):
+            offre["price"] = s["prix"]
+        if s.get("en_vente"):
+            offre["validFrom"] = s["en_vente"]
+        ev["offers"] = offre
     return ev
 
 
