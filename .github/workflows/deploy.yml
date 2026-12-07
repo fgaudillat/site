@@ -43,7 +43,7 @@ jobs:
       - name: Préparer les fichiers du site
         run: |
           mkdir -p _vrai-site
-          tar -c --exclude './.git' --exclude './.github' --exclude './scripts' --exclude './bientot' \
+          tar -c --exclude './.git' --exclude './.github' --exclude './scripts' --exclude './bientot' --exclude './redirection-com' \
                  --exclude './_site' --exclude './_vrai-site' --exclude './CNAME' --exclude './README.md' . | tar -x -C _vrai-site
           # force les navigateurs à recharger le style et les scripts à chaque mise en ligne
           find _vrai-site -name '*.html' -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" {} +
