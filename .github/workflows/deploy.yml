@@ -67,6 +67,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # l'artefact (~50 Mo) ne sert qu'au déploiement : 1 jour suffit et évite
+          # de saturer les 0,5 Go de stockage Actions gratuits
+          retention-days: 1
       # GitHub rate parfois la récupération du paquet : on réessaie une fois
       - id: premier-essai
         uses: actions/deploy-pages@v5
