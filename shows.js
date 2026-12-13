@@ -8,11 +8,15 @@
   const racine = en ? '../' : './';
   const t = en
     ? { billets: 'Tickets', aucun: 'No upcoming dates right now. Follow me on Instagram to hear about the next ones.',
-        aucunFR: 'No upcoming shows in French right now.', aucunEN: 'No upcoming shows in English right now.' }
+        aucunFR: 'No upcoming shows in French right now.', aucunEN: 'No upcoming shows in English right now.',
+        aucunVille: 'No upcoming show matching these filters.' }
     : { billets: 'Billets', aucun: 'Pas de date annoncée pour le moment. Suis-moi sur Instagram pour les prochaines.',
-        aucunFR: 'Pas de show en français annoncé pour le moment.', aucunEN: 'Pas de show en anglais annoncé pour le moment.' };
+        aucunFR: 'Pas de show en français annoncé pour le moment.', aucunEN: 'Pas de show en anglais annoncé pour le moment.',
+        aucunVille: 'Aucun show ne correspond à ces filtres pour le moment.' };
   const filtre = document.querySelector('.filtre-shows');
+  const filtreVille = document.querySelector('.filtre-ville');
   let langueChoisie = '';
+  let villeChoisie = '';
 
   function heureLisible(hhmm) {
     if (!hhmm) return '';
@@ -49,10 +53,12 @@
       const fmt = new Intl.DateTimeFormat(en ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'short' });
 
       function afficher() {
-        const visibles = avenir.filter((s) => !langueChoisie || s.langue === langueChoisie);
+        const visibles = avenir.filter((s) =>
+          (!langueChoisie || s.langue === langueChoisie) &&
+          (!villeChoisie || s.ville === villeChoisie));
         liste.innerHTML = '';
         if (!visibles.length) {
-          liste.append(el('p', 'aucun-show', t['aucun' + langueChoisie]));
+          liste.append(el('p', 'aucun-show', villeChoisie ? t.aucunVille : t['aucun' + langueChoisie]));
           return;
         }
         visibles.forEach((s) => {
@@ -92,6 +98,22 @@
               x.setAttribute('aria-pressed', String(x === b)));
             afficher();
           });
+        });
+      }
+      // Menu des villes : n'apparaît que s'il y a au moins deux villes
+      const comptes = {};
+      avenir.forEach((s) => { if (s.ville) comptes[s.ville] = (comptes[s.ville] || 0) + 1; });
+      const villes = Object.keys(comptes).sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+      if (filtreVille && villes.length > 1) {
+        villes.forEach((v) => {
+          const o = el('option', '', v + ' (' + comptes[v] + ')');
+          o.value = v;
+          filtreVille.append(o);
+        });
+        filtreVille.hidden = false;
+        filtreVille.addEventListener('change', () => {
+          villeChoisie = filtreVille.value;
+          afficher();
         });
       }
       afficher();
